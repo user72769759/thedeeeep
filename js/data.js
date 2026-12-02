@@ -11,7 +11,7 @@ window.SITE = {
     type: "Pre-save",
     year: "Coming soon",
     cover: "assets/cover-quest.jpg",
-    link: "https://open.spotify.com/intl-ko/album/49BDGWBRg6COeKCzZmTNcL?si=02f5b14a60664b77&nd=1&dlsi=e8d5ecc45f8e4152",
+    link: "https://thedeep.ffm.to/quest",
   },
 
 
