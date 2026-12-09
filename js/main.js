@@ -31,22 +31,26 @@
   // static board: dim dots fill the whole width, text centered and twinkling
   function ledBoard(text, width) {
     const P = width < 380 ? 3 : 4, R = P * 0.4, PAD = 2, H = (7 + PAD * 2) * P;
-    const cols = [];
+    const cols = [], colColor = [];
+    let n = 0;                                                // letter counter (spaces skipped) → neon color cycle
     [...text.toUpperCase()].forEach((ch, i) => {
-      if (i) cols.push(Array(7).fill(false));                 // 1 column gap between letters
+      if (i) { cols.push(Array(7).fill(false)); colColor.push(0); }   // 1 column gap between letters
       const g = FONT[ch] || FONT[" "];
-      for (let c = 0; c < 5; c++) cols.push(g.map((row) => row[c] === "#"));
+      const color = ch === " " ? 0 : n++ % 4;
+      for (let c = 0; c < 5; c++) { cols.push(g.map((row) => row[c] === "#")); colColor.push(color); }
     });
     const tw = cols.length * P;
     const x0 = Math.floor((width - tw) / 2 / P) * P;          // snap text to the dot grid
-    const groups = ["", "", ""];
+    const groups = {};                                        // key "color-twinkle"
     cols.forEach((col, x) => col.forEach((on, y) => {
-      if (on) groups[(x * 7 + y * 13 + x * y) % 3] += `<circle cx="${x0 + x * P + P / 2}" cy="${(y + PAD) * P + P / 2}" r="${R}"/>`;
+      if (!on) return;
+      const k = `${colColor[x]}-${(x * 7 + y * 13 + x * y) % 3}`;
+      groups[k] = (groups[k] || "") + `<circle cx="${x0 + x * P + P / 2}" cy="${(y + PAD) * P + P / 2}" r="${R}"/>`;
     }));
     return `<svg class="led-board" width="100%" height="${H}">
       <defs><pattern id="ledOff" width="${P}" height="${P}" patternUnits="userSpaceOnUse"><circle cx="${P / 2}" cy="${P / 2}" r="${R}" class="led-off"/></pattern></defs>
       <rect width="100%" height="${H}" fill="url(#ledOff)"/>
-      ${groups.map((g, i) => `<g class="led-on tw${i}">${g}</g>`).join("")}
+      ${Object.entries(groups).map(([k, g]) => { const [c, t] = k.split("-"); return `<g class="led-on c${c} tw${t}">${g}</g>`; }).join("")}
     </svg>`;
   }
   const board = $("#ticker");

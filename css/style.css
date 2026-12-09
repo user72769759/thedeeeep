@@ -81,19 +81,23 @@ img { max-width: 100%; display: block; }
 
 .ticker {
   overflow: hidden;
-  background: #1a0410;
+  background: #000;
   border-top: 2px solid var(--hot);
   border-bottom: 2px solid var(--hot);
-  box-shadow: inset 0 0 12px rgba(0,0,0,.8);
 }
 /* LED dot-matrix board */
 .ticker-track { display: block; }
 .led-board { display: block; }
-.led-off { fill: #3a0b26; }
-.led-on { fill: #ff6ac4; filter: drop-shadow(0 0 1px #ffd1ea) drop-shadow(0 0 4px rgba(254, 0, 150, .95)); }
+.led-off { fill: #141414; }
+/* four neon colors, cycling letter by letter */
+.led-on { --neon: #ff2fd0; fill: var(--neon); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px var(--neon)); }
+.led-on.c0 { --neon: #39ff14; }  /* neon green */
+.led-on.c1 { --neon: #2ee6ff; }  /* neon sky blue */
+.led-on.c2 { --neon: #ff2fd0; }  /* neon pink */
+.led-on.c3 { --neon: #fff01f; }  /* neon yellow */
 .led-on.tw0 { animation: twinkle 1.3s ease-in-out infinite; }
 .led-on.tw1 { animation: twinkle 1.9s ease-in-out infinite .4s; }
-.led-on.tw2 { animation: twinkle 2.6s ease-in-out infinite .9s; fill: #ffa3da; }
+.led-on.tw2 { animation: twinkle 2.6s ease-in-out infinite .9s; }
 
 /* ---------------- CONTENT ---------------- */
 .content {
