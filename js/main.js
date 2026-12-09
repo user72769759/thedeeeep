@@ -84,7 +84,6 @@
         <p class="info-title">${esc(r.title)}</p>
         <dl>
           <dt>Artist</dt><dd>the deep</dd>
-          <dt>Status</dt><dd>${esc(r.status)}</dd>
         </dl>
         <a class="linkbtn hot" href="${esc(r.link)}"${ext(r.link)}><img class="px" src="assets/px/disc.svg" alt="" width="24" height="24"><span>${esc(r.button)}</span><span class="lb-arrow" aria-hidden="true">▶</span></a>
       </div>`;
