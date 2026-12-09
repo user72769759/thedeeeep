@@ -97,7 +97,9 @@ img { max-width: 100%; display: block; }
 .led-on.c3 { --neon: #fff01f; }  /* neon yellow */
 /* light show states (driven by main.js) */
 .ticker-track.all-off .led-on { opacity: 0; }
-.led-on circle.dim { opacity: .12; }
+.ticker-track.twinkling .led-on.tw0 { animation: twinkle 1.3s ease-in-out infinite; }
+.ticker-track.twinkling .led-on.tw1 { animation: twinkle 1.9s ease-in-out infinite .4s; }
+.ticker-track.twinkling .led-on.tw2 { animation: twinkle 2.6s ease-in-out infinite .9s; }
 
 /* ---------------- CONTENT ---------------- */
 .content {
@@ -192,6 +194,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* ---------------- ANIMATIONS ---------------- */
+@keyframes twinkle { 0%, 100% { opacity: 1; } 45% { opacity: .5; } 55% { opacity: 1; } 70% { opacity: .85; } }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
 /* ---------------- RESPONSIVE ---------------- */
