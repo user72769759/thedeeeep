@@ -41,16 +41,16 @@
     });
     const tw = cols.length * P;
     const x0 = Math.floor((width - tw) / 2 / P) * P;          // snap text to the dot grid
-    const groups = {};                                        // key "color-twinkle"
+    const groups = {};                                        // by neon color
     cols.forEach((col, x) => col.forEach((on, y) => {
       if (!on) return;
-      const k = `${colColor[x]}-${(x * 7 + y * 13 + x * y) % 3}`;
+      const k = colColor[x];
       groups[k] = (groups[k] || "") + `<circle cx="${x0 + x * P + P / 2}" cy="${(y + PAD) * P + P / 2}" r="${R}"/>`;
     }));
     return `<svg class="led-board" width="100%" height="${H}">
       <defs><pattern id="ledOff" width="${P}" height="${P}" patternUnits="userSpaceOnUse"><circle cx="${P / 2}" cy="${P / 2}" r="${R}" class="led-off"/></pattern></defs>
       <rect width="100%" height="${H}" fill="url(#ledOff)"/>
-      ${Object.entries(groups).map(([k, g]) => { const [c, t] = k.split("-"); return `<g class="led-on c${c} tw${t}">${g}</g>`; }).join("")}
+      ${Object.entries(groups).map(([c, g]) => `<g class="led-on c${c}">${g}</g>`).join("")}
     </svg>`;
   }
   const board = $("#ticker");
@@ -58,6 +58,26 @@
   drawBoard();
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawBoard, 120); });
+
+  // light show: all on/off ×2 → random sparkle → repeat
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const BLINK = [["on", 450], ["off", 350], ["on", 450], ["off", 350]];
+    const SPARKLE_MS = 3600, SPARKLE_TICK = 90;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const dots = () => board.querySelectorAll(".led-on circle");
+    const clearDots = () => dots().forEach((d) => d.classList.remove("dim"));
+    (async function show() {
+      for (;;) {
+        clearDots();
+        for (const [state, ms] of BLINK) { board.classList.toggle("all-off", state === "off"); await wait(ms); }
+        board.classList.remove("all-off");
+        for (let t = 0; t < SPARKLE_MS; t += SPARKLE_TICK) {
+          dots().forEach((d) => d.classList.toggle("dim", Math.random() < 0.3));
+          await wait(SPARKLE_TICK);
+        }
+      }
+    })();
+  }
 
   /* ---------- newest release ---------- */
   const r = S.release;
