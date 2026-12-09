@@ -82,9 +82,6 @@
       <a class="cover" href="${esc(r.link)}"${ext(r.link)}><img src="${esc(r.cover)}" alt="${esc(r.title)} 커버"></a>
       <div class="info">
         <p class="info-title">${esc(r.title)}</p>
-        <dl>
-          <dt>Artist</dt><dd>the deep</dd>
-        </dl>
         <a class="linkbtn hot" href="${esc(r.link)}"${ext(r.link)}><img class="px" src="assets/px/disc.svg" alt="" width="24" height="24"><span>${esc(r.button)}</span><span class="lb-arrow" aria-hidden="true">▶</span></a>
       </div>`;
   }
