@@ -9,8 +9,8 @@ window.SITE = {
   // 홈의 'Newest Release'와 왼쪽 사이드바에 노출
   release: {
     title: "QUEST",
-    type: "Pre-save",
-    year: "Coming soon",
+    status: "Out now",
+    button: "LISTEN NOW",
     cover: "assets/cover-quest.jpg",
     link: "https://thedeep.ffm.to/quest",
   },
